@@ -1,0 +1,887 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kruvish Jewelry - Luxury E-commerce</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts - Playfair Display (Serif) & Lato (Sans-serif) -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons CDN for SVG icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        /* Custom Gold Color */
+        :root {
+            --color-gold: #C5B48D;
+            --color-charcoal: #333333;
+        }
+
+        .text-gold { color: var(--color-gold); }
+        .bg-gold { background-color: var(--color-gold); }
+        .border-gold { border-color: var(--color-gold); }
+        .hover\:bg-gold:hover { background-color: var(--color-gold); }
+        .hover\:text-gold:hover { color: var(--color-gold); }
+        .focus\:ring-gold:focus { --tw-ring-color: var(--color-gold); }
+
+        /* Custom Fonts */
+        .font-playfair { font-family: 'Playfair Display', serif; }
+        .font-lato { font-family: 'Lato', sans-serif; }
+
+        /* Hide pages by default */
+        .page-section {
+            display: none;
+        }
+        .page-section.active {
+            display: block;
+        }
+
+        /* Smooth transitions for elements */
+        .transition-all-ease {
+            transition: all 0.3s ease-in-out;
+        }
+
+        /* Custom scrollbar for better aesthetics */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--color-gold);
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #a3957f;
+        }
+    </style>
+</head>
+<body class="font-lato text-charcoal bg-white min-h-screen flex flex-col">
+    <!-- Header -->
+    <header class="bg-white shadow-sm py-4 px-6 md:px-12 flex justify-between items-center sticky top-0 z-50">
+        <div class="text-2xl font-playfair font-bold text-gold">Kruvish Jewelry</div>
+        <nav class="hidden md:flex space-x-8">
+            <a href="#home" class="nav-link text-gray-700 hover:text-gold transition-all-ease">Home</a>
+            <a href="#shop" class="nav-link text-gray-700 hover:text-gold transition-all-ease">Shop</a>
+            <a href="#collections" class="nav-link text-gray-700 hover:text-gold transition-all-ease">Collections</a>
+            <a href="#contact" class="nav-link text-gray-700 hover:text-gold transition-all-ease">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-4">
+            <button id="cart-icon" class="relative text-gray-700 hover:text-gold transition-all-ease">
+                <i data-lucide="shopping-cart" class="w-6 h-6"></i>
+                <span id="cart-count" class="absolute -top-2 -right-2 bg-gold text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+            </button>
+            <button id="menu-button" class="md:hidden text-gray-700 hover:text-gold transition-all-ease">
+                <i data-lucide="menu" class="w-6 h-6"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Navigation Overlay -->
+    <div id="mobile-menu-overlay" class="fixed inset-0 bg-white bg-opacity-95 z-40 hidden md:hidden flex flex-col items-center justify-center space-y-8 transition-all-ease">
+        <button id="close-menu-button" class="absolute top-6 right-6 text-gray-700 hover:text-gold">
+            <i data-lucide="x" class="w-8 h-8"></i>
+        </button>
+        <a href="#home" class="nav-link text-3xl font-playfair text-gold hover:text-gray-700 transition-all-ease">Home</a>
+        <a href="#shop" class="nav-link text-3xl font-playfair text-gold hover:text-gray-700 transition-all-ease">Shop</a>
+        <a href="#collections" class="nav-link text-3xl font-playfair text-gold hover:text-gray-700 transition-all-ease">Collections</a>
+        <a href="#contact" class="nav-link text-3xl font-playfair text-gold hover:text-gray-700 transition-all-ease">Contact</a>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-grow">
+        <!-- Home Page -->
+        <section id="home-page" class="page-section active">
+            <!-- Hero Banner -->
+            <div class="relative h-96 md:h-[600px] bg-cover bg-center" style="background-image: url('https://placehold.co/1920x800/C5B48D/FFFFFF?text=Kruvish+Jewelry+New+Collection');">
+                <div class="absolute inset-0 bg-black bg-opacity-30 flex flex-col items-center justify-center text-white p-4 text-center">
+                    <h1 class="text-4xl md:text-6xl font-playfair font-bold mb-4 drop-shadow-lg">Timeless Elegance, Crafted for You</h1>
+                    <p class="text-lg md:text-xl font-lato mb-8 max-w-2xl drop-shadow-md">Discover exquisite pieces that capture the essence of luxury and sophistication.</p>
+                    <button class="bg-gold text-white py-3 px-8 rounded-full text-lg font-semibold hover:bg-opacity-90 transition-all-ease shadow-lg" onclick="navigateTo('shop')">
+                        Explore Our Collections
+                    </button>
+                </div>
+            </div>
+
+            <!-- Brand Story -->
+            <div class="container mx-auto py-16 px-6 text-center">
+                <h2 class="text-4xl font-playfair font-bold text-gold mb-8">Our Legacy of Craftsmanship</h2>
+                <p class="text-lg text-gray-700 max-w-3xl mx-auto leading-relaxed">
+                    At Kruvish Jewelry, every piece tells a story of passion, precision, and unparalleled artistry. For generations, we have dedicated ourselves to creating jewelry that transcends trends, becoming cherished heirlooms passed down through time. Our commitment to ethical sourcing and meticulous craftsmanship ensures that each design is not just an accessory, but a testament to enduring beauty.
+                </p>
+                <img src="https://placehold.co/800x450/F5F5F5/C5B48D?text=Kruvish+Craftsmanship" alt="Craftsmanship" class="mx-auto mt-10 rounded-lg shadow-xl">
+            </div>
+
+            <!-- Featured Collections -->
+            <div class="bg-gray-50 py-16 px-6">
+                <div class="container mx-auto">
+                    <h2 class="text-4xl font-playfair font-bold text-gold text-center mb-12">Featured Collections</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl">
+                            <img src="https://placehold.co/600x400/D4C3A3/FFFFFF?text=Necklaces" alt="Necklaces" class="w-full h-64 object-cover">
+                            <div class="p-6 text-center">
+                                <h3 class="text-2xl font-playfair font-semibold text-gray-800 mb-2">Radiant Necklaces</h3>
+                                <p class="text-gray-600 mb-4">Adorn your neckline with our captivating designs.</p>
+                                <button class="text-gold border border-gold py-2 px-6 rounded-full hover:bg-gold hover:text-white transition-all-ease" onclick="navigateTo('shop', 'Necklace')">View Collection</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl">
+                            <img src="https://placehold.co/600x400/D4C3A3/FFFFFF?text=Rings" alt="Rings" class="w-full h-64 object-cover">
+                            <div class="p-6 text-center">
+                                <h3 class="text-2xl font-playfair font-semibold text-gray-800 mb-2">Exquisite Rings</h3>
+                                <p class="text-gray-600 mb-4">Symbols of everlasting love and commitment.</p>
+                                <button class="text-gold border border-gold py-2 px-6 rounded-full hover:bg-gold hover:text-white transition-all-ease" onclick="navigateTo('shop', 'Ring')">View Collection</button>
+                            </div>
+                        </div>
+                        <div class="bg-white rounded-lg shadow-lg overflow-hidden transition-all-ease hover:shadow-xl">
+                            <img src="https://placehold.co/600x400/D4C3A3/FFFFFF?text=Earrings" alt="Earrings" class="w-full h-64 object-cover">
+                            <div class="p-6 text-center">
+                                <h3 class="text-2xl font-playfair font-semibold text-gray-800 mb-2">Dazzling Earrings</h3>
+                                <p class="text-gray-600 mb-4">Illuminate your presence with every turn.</p>
+                                <button class="text-gold border border-gold py-2 px-6 rounded-full hover:bg-gold hover:text-white transition-all-ease" onclick="navigateTo('shop', 'Earring')">View Collection</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Shop Page -->
+        <section id="shop-page" class="page-section py-12 px-6">
+            <div class="container mx-auto">
+                <h2 class="text-4xl font-playfair font-bold text-gold text-center mb-10">Our Collections</h2>
+                <div class="flex flex-col md:flex-row gap-8">
+                    <!-- Filters Sidebar -->
+                    <aside class="w-full md:w-1/4 bg-gray-50 p-6 rounded-lg shadow-md">
+                        <h3 class="text-2xl font-playfair font-bold text-gray-800 mb-6">Filters</h3>
+
+                        <!-- Filter by Type -->
+                        <div class="mb-6">
+                            <label for="filter-type" class="block text-gray-700 text-lg font-semibold mb-2">Type</label>
+                            <select id="filter-type" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold transition-all-ease">
+                                <option value="all">All Types</option>
+                                <option value="Necklace">Necklaces</option>
+                                <option value="Pendant">Pendants</option>
+                                <option value="Earring">Earrings</option>
+                                <option value="Ring">Rings</option>
+                                <option value="Bracelet">Bracelets</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter by Material -->
+                        <div class="mb-6">
+                            <label for="filter-material" class="block text-gray-700 text-lg font-semibold mb-2">Material</label>
+                            <select id="filter-material" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold transition-all-ease">
+                                <option value="all">All Materials</option>
+                                <option value="Gold">Gold</option>
+                                <option value="Silver">Silver</option>
+                                <option value="Rose Gold">Rose Gold</option>
+                                <option value="Platinum">Platinum</option>
+                            </select>
+                        </div>
+
+                        <!-- Filter by Price -->
+                        <div class="mb-6">
+                            <label for="filter-price" class="block text-gray-700 text-lg font-semibold mb-2">Max Price ($)</label>
+                            <input type="range" id="filter-price" min="100" max="5000" value="5000" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer range-gold">
+                            <span id="price-value" class="block text-right mt-2 text-gray-600">$5000</span>
+                        </div>
+
+                        <button id="apply-filters-btn" class="w-full bg-gold text-white py-3 rounded-md font-semibold hover:bg-opacity-90 transition-all-ease shadow-md">Apply Filters</button>
+                    </aside>
+
+                    <!-- Product Grid -->
+                    <div id="product-grid" class="w-full md:w-3/4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Products will be loaded here by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Product Detail Page -->
+        <section id="product-detail-page" class="page-section py-12 px-6">
+            <div class="container mx-auto bg-white p-8 rounded-lg shadow-lg flex flex-col lg:flex-row gap-10">
+                <!-- Product Images -->
+                <div class="lg:w-1/2">
+                    <img id="product-main-image" src="" alt="Product Image" class="w-full h-auto rounded-lg shadow-md mb-4 object-cover">
+                    <div id="product-thumbnails" class="flex space-x-2 overflow-x-auto">
+                        <!-- Thumbnails will be loaded here -->
+                    </div>
+                </div>
+
+                <!-- Product Details -->
+                <div class="lg:w-1/2">
+                    <h2 id="product-title" class="text-4xl font-playfair font-bold text-gold mb-4"></h2>
+                    <p id="product-price" class="text-3xl font-lato font-semibold text-gray-800 mb-6"></p>
+                    <p id="product-description" class="text-gray-700 leading-relaxed mb-8"></p>
+
+                    <div class="mb-6">
+                        <label for="product-size" class="block text-gray-700 text-lg font-semibold mb-2">Size/Variant</label>
+                        <select id="product-size" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold transition-all-ease">
+                            <option value="default">Select a size/variant</option>
+                            <!-- Options will be loaded here -->
+                        </select>
+                    </div>
+
+                    <div class="flex space-x-4">
+                        <button id="add-to-cart-btn" class="flex-1 bg-gold text-white py-3 rounded-full text-lg font-semibold hover:bg-opacity-90 transition-all-ease shadow-lg">
+                            Add to Cart
+                        </button>
+                        <button id="buy-now-btn" class="flex-1 border border-gold text-gold py-3 rounded-full text-lg font-semibold hover:bg-gold hover:text-white transition-all-ease shadow-lg">
+                            Buy Now
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cart Page -->
+        <section id="cart-page" class="page-section py-12 px-6">
+            <div class="container mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <h2 class="text-4xl font-playfair font-bold text-gold text-center mb-10">Your Shopping Cart</h2>
+                <div id="cart-items-container" class="space-y-6 mb-8">
+                    <!-- Cart items will be loaded here -->
+                </div>
+                <div id="cart-empty-message" class="text-center text-gray-600 text-lg hidden">Your cart is empty. Start shopping!</div>
+
+                <div class="flex flex-col md:flex-row justify-between items-center border-t border-gray-200 pt-6 mt-6">
+                    <p class="text-2xl font-semibold text-gray-800">Total: <span id="cart-total" class="text-gold">$0.00</span></p>
+                    <button id="proceed-to-checkout-btn" class="bg-gold text-white py-3 px-8 rounded-full text-lg font-semibold hover:bg-opacity-90 transition-all-ease shadow-lg mt-6 md:mt-0">
+                        Proceed to Checkout
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Checkout Page (Simplified for this demo) -->
+        <section id="checkout-page" class="page-section py-12 px-6">
+            <div class="container mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <h2 class="text-4xl font-playfair font-bold text-gold text-center mb-10">Checkout</h2>
+                <form id="checkout-form" class="max-w-xl mx-auto space-y-6">
+                    <h3 class="text-2xl font-playfair font-bold text-gray-800 mb-4">Shipping Information</h3>
+                    <div>
+                        <label for="full-name" class="block text-gray-700 font-semibold mb-2">Full Name</label>
+                        <input type="text" id="full-name" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" required>
+                    </div>
+                    <div>
+                        <label for="address" class="block text-gray-700 font-semibold mb-2">Address</label>
+                        <input type="text" id="address" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" required>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="city" class="block text-gray-700 font-semibold mb-2">City</label>
+                            <input type="text" id="city" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" required>
+                        </div>
+                        <div>
+                            <label for="zip" class="block text-gray-700 font-semibold mb-2">Zip Code</label>
+                            <input type="text" id="zip" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" required>
+                        </div>
+                    </div>
+                    <div>
+                        <label for="country" class="block text-gray-700 font-semibold mb-2">Country</label>
+                        <input type="text" id="country" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" required>
+                    </div>
+
+                    <h3 class="text-2xl font-playfair font-bold text-gray-800 mb-4 mt-8">Payment Information (Simulated)</h3>
+                    <div>
+                        <label for="card-number" class="block text-gray-700 font-semibold mb-2">Card Number</label>
+                        <input type="text" id="card-number" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" placeholder="**** **** **** ****" required>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label for="expiry-date" class="block text-gray-700 font-semibold mb-2">Expiry Date</label>
+                            <input type="text" id="expiry-date" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" placeholder="MM/YY" required>
+                        </div>
+                        <div>
+                            <label for="cvv" class="block text-gray-700 font-semibold mb-2">CVV</label>
+                            <input type="text" id="cvv" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold" placeholder="***" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full bg-gold text-white py-3 rounded-full text-lg font-semibold hover:bg-opacity-90 transition-all-ease shadow-lg mt-8">
+                        Place Order
+                    </button>
+                </form>
+                <div id="order-confirmation-message" class="hidden text-center mt-8 text-green-700 font-semibold text-xl">
+                    Thank you for your order! Your purchase is complete.
+                </div>
+            </div>
+        </section>
+
+
+        <!-- Contact Page -->
+        <section id="contact-page" class="page-section py-12 px-6">
+            <div class="container mx-auto bg-white p-8 rounded-lg shadow-lg">
+                <h2 class="text-4xl font-playfair font-bold text-gold text-center mb-10">Get in Touch</h2>
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
+                    <!-- Contact Form -->
+                    <div>
+                        <h3 class="text-2xl font-playfair font-bold text-gray-800 mb-6">Send Us a Message</h3>
+                        <form class="space-y-4">
+                            <div>
+                                <label for="contact-name" class="block text-gray-700 font-semibold mb-2">Your Name</label>
+                                <input type="text" id="contact-name" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div>
+                                <label for="contact-email" class="block text-gray-700 font-semibold mb-2">Your Email</label>
+                                <input type="email" id="contact-email" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div>
+                                <label for="contact-subject" class="block text-gray-700 font-semibold mb-2">Subject</label>
+                                <input type="text" id="contact-subject" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold">
+                            </div>
+                            <div>
+                                <label for="contact-message" class="block text-gray-700 font-semibold mb-2">Message</label>
+                                <textarea id="contact-message" rows="5" class="w-full p-3 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-gold"></textarea>
+                            </div>
+                            <button type="submit" class="bg-gold text-white py-3 px-8 rounded-full text-lg font-semibold hover:bg-opacity-90 transition-all-ease shadow-lg">
+                                Send Message
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Contact Info & Map -->
+                    <div>
+                        <h3 class="text-2xl font-playfair font-bold text-gray-800 mb-6">Our Details</h3>
+                        <div class="space-y-4 text-gray-700 text-lg">
+                            <p class="flex items-center"><i data-lucide="map-pin" class="w-6 h-6 mr-3 text-gold"></i> 123 Luxury Lane, Jewelry City, JC 12345</p>
+                            <p class="flex items-center"><i data-lucide="phone" class="w-6 h-6 mr-3 text-gold"></i> +1 (555) 123-4567</p>
+                            <p class="flex items-center"><i data-lucide="mail" class="w-6 h-6 mr-3 text-gold"></i> info@kruvishjewelry.com</p>
+                        </div>
+                        <div class="mt-8 rounded-lg overflow-hidden shadow-md">
+                            <iframe
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.226875150937!2d144.96305761531636!3d-37.81627997975191!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642b5a1c3e3e1%3A0x504567846297620!2sFederation%20Square!5e0!3m2!1sen!2sau!4v1678901234567!5m2!1sen!2sau"
+                                width="100%"
+                                height="350"
+                                style="border:0;"
+                                allowfullscreen=""
+                                loading="lazy"
+                                referrerpolicy="no-referrer-when-downgrade">
+                            </iframe>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-white py-8 px-6 text-center mt-auto">
+        <div class="container mx-auto">
+            <div class="flex flex-col md:flex-row justify-between items-center mb-6">
+                <div class="text-2xl font-playfair font-bold text-gold mb-4 md:mb-0">Kruvish Jewelry</div>
+                <div class="flex space-x-6">
+                    <a href="#" class="text-white hover:text-gold transition-all-ease"><i data-lucide="instagram" class="w-6 h-6"></i></a>
+                    <a href="#" class="text-white hover:text-gold transition-all-ease"><i data-lucide="facebook" class="w-6 h-6"></i></a>
+                    <a href="#" class="text-white hover:text-gold transition-all-ease"><i data-lucide="twitter" class="w-6 h-6"></i></a>
+                </div>
+            </div>
+            <p class="text-sm text-gray-400">&copy; 2025 Kruvish Jewelry. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // --- Navigation Logic ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pageSections = document.querySelectorAll('.page-section');
+        const mobileMenuOverlay = document.getElementById('mobile-menu-overlay');
+        const menuButton = document.getElementById('menu-button');
+        const closeMenuButton = document.getElementById('close-menu-button');
+        const cartIcon = document.getElementById('cart-icon');
+
+        function navigateTo(pageId, filterType = null) {
+            // Hide all pages
+            pageSections.forEach(section => section.classList.remove('active'));
+
+            // Show the target page
+            const targetPage = document.getElementById(`${pageId}-page`);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                window.scrollTo({ top: 0, behavior: 'smooth' }); // Scroll to top
+            }
+
+            // Close mobile menu if open
+            mobileMenuOverlay.classList.add('hidden');
+
+            // Handle specific page actions
+            if (pageId === 'shop') {
+                // Reset filters and apply specific filter if provided
+                document.getElementById('filter-type').value = filterType || 'all';
+                document.getElementById('filter-material').value = 'all';
+                document.getElementById('filter-price').value = 5000;
+                document.getElementById('price-value').textContent = '$5000';
+                renderProducts(); // Re-render products with potentially new filter
+            } else if (pageId === 'cart') {
+                renderCart();
+            }
+        }
+
+        // Event listeners for navigation links
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const pageId = link.getAttribute('href').substring(1); // Get page ID from href
+                navigateTo(pageId);
+            });
+        });
+
+        // Mobile menu toggle
+        menuButton.addEventListener('click', () => {
+            mobileMenuOverlay.classList.remove('hidden');
+        });
+
+        closeMenuButton.addEventListener('click', () => {
+            mobileMenuOverlay.classList.add('hidden');
+        });
+
+        // Cart icon click
+        cartIcon.addEventListener('click', () => {
+            navigateTo('cart');
+        });
+
+        // --- Product Data (Dummy Data) ---
+        const products = [
+            {
+                id: '1',
+                name: 'Diamond Solitaire Necklace',
+                price: 1850.00,
+                type: 'Necklace',
+                material: 'Gold',
+                description: 'A timeless classic, featuring a brilliant-cut diamond set in 18k gold. Perfect for everyday elegance or special occasions.',
+                images: [
+                    'https://placehold.co/600x400/C5B48D/FFFFFF?text=Diamond+Necklace',
+                    'https://placehold.co/600x400/B8A78C/FFFFFF?text=Necklace+Side',
+                    'https://placehold.co/600x400/A3957F/FFFFFF?text=Necklace+Detail'
+                ],
+                variants: ['16 inch', '18 inch', '20 inch']
+            },
+            {
+                id: '2',
+                name: 'Emerald Cut Ring',
+                price: 3200.00,
+                type: 'Ring',
+                material: 'Platinum',
+                description: 'An exquisite emerald-cut diamond ring, set in sleek platinum. A bold statement of sophisticated luxury.',
+                images: [
+                    'https://placehold.co/600x400/D4C3A3/333333?text=Emerald+Ring',
+                    'https://placehold.co/600x400/B8A78C/333333?text=Ring+Side',
+                    'https://placehold.co/600x400/A3957F/333333?text=Ring+Detail'
+                ],
+                variants: ['Size 5', 'Size 6', 'Size 7', 'Size 8']
+            },
+            {
+                id: '3',
+                name: 'Pearl Drop Earrings',
+                price: 750.00,
+                type: 'Earring',
+                material: 'Silver',
+                description: 'Elegant freshwater pearl drop earrings, crafted in sterling silver. A delicate touch of classic beauty.',
+                images: [
+                    'https://placehold.co/600x400/F0F0F0/333333?text=Pearl+Earrings',
+                    'https://placehold.co/600x400/D3D3D3/333333?text=Earrings+Side',
+                    'https://placehold.co/600x400/B0B0B0/333333?text=Earrings+Detail'
+                ],
+                variants: ['Small', 'Medium', 'Large']
+            },
+            {
+                id: '4',
+                name: 'Rose Gold Bracelet',
+                price: 1200.00,
+                type: 'Bracelet',
+                material: 'Rose Gold',
+                description: 'A delicate chain bracelet in beautiful rose gold, adorned with tiny diamond accents. Perfect for layering.',
+                images: [
+                    'https://placehold.co/600x400/E0BBE4/333333?text=Rose+Bracelet',
+                    'https://placehold.co/600x400/CBA3D3/333333?text=Bracelet+Side',
+                    'https://placehold.co/600x400/B58CBF/333333?text=Bracelet+Detail'
+                ],
+                variants: ['6.5 inch', '7 inch', '7.5 inch']
+            },
+            {
+                id: '5',
+                name: 'Sapphire Pendant',
+                price: 980.00,
+                type: 'Pendant',
+                material: 'Gold',
+                description: 'A vibrant blue sapphire pendant, bezel-set in 14k gold. A pop of color for any ensemble.',
+                images: [
+                    'https://placehold.co/600x400/8A2BE2/FFFFFF?text=Sapphire+Pendant',
+                    'https://placehold.co/600x400/6A0DAD/FFFFFF?text=Pendant+Side',
+                    'https://placehold.co/600x400/4B0082/FFFFFF?text=Pendant+Detail'
+                ],
+                variants: ['Small', 'Medium']
+            },
+            {
+                id: '6',
+                name: 'Hoop Earrings',
+                price: 450.00,
+                type: 'Earring',
+                material: 'Gold',
+                description: 'Classic gold hoop earrings, lightweight and perfect for everyday wear. Available in various sizes.',
+                images: [
+                    'https://placehold.co/600x400/C5B48D/FFFFFF?text=Gold+Hoop+Earrings',
+                    'https://placehold.co/600x400/B8A78C/FFFFFF?text=Gold+Hoop+Side',
+                    'https://placehold.co/600x400/A3957F/FFFFFF?text=Gold+Hoop+Detail'
+                ],
+                variants: ['Small (20mm)', 'Medium (30mm)', 'Large (40mm)']
+            },
+            {
+                id: '7',
+                name: 'Tennis Bracelet',
+                price: 2500.00,
+                type: 'Bracelet',
+                material: 'Platinum',
+                description: 'A dazzling tennis bracelet featuring an endless line of brilliant diamonds set in platinum. A true statement piece.',
+                images: [
+                    'https://placehold.co/600x400/F5F5F5/333333?text=Diamond+Tennis+Bracelet',
+                    'https://placehold.co/600x400/E0E0E0/333333?text=Tennis+Bracelet+Side',
+                    'https://placehold.co/600x400/C0C0C0/333333?text=Tennis+Bracelet+Detail'
+                ],
+                variants: ['6.5 inch', '7 inch']
+            },
+            {
+                id: '8',
+                name: 'Stackable Ring Set',
+                price: 600.00,
+                type: 'Ring',
+                material: 'Silver',
+                description: 'A set of three delicate sterling silver rings, perfect for stacking or wearing individually.',
+                images: [
+                    'https://placehold.co/600x400/D3D3D3/333333?text=Silver+Stackable+Rings',
+                    'https://placehold.co/600x400/B0B0B0/333333?text=Stackable+Rings+Side',
+                    'https://placehold.co/600x400/909090/333333?text=Stackable+Rings+Detail'
+                ],
+                variants: ['Size 5', 'Size 6', 'Size 7', 'Size 8']
+            },
+            {
+                id: '9',
+                name: 'Custom Engraved Pendant',
+                price: 550.00,
+                type: 'Pendant',
+                material: 'Rose Gold',
+                description: 'A beautiful rose gold disc pendant, perfect for personalized engraving. A thoughtful gift.',
+                images: [
+                    'https://placehold.co/600x400/E0BBE4/333333?text=Engraved+Rose+Pendant',
+                    'https://placehold.co/600x400/CBA3D3/333333?text=Engraved+Pendant+Side',
+                    'https://placehold.co/600x400/B58CBF/333333?text=Engraved+Pendant+Detail'
+                ],
+                variants: ['Small (15mm)', 'Medium (20mm)']
+            }
+        ];
+
+        let currentCart = []; // Stores { productId, quantity, variant }
+
+        // --- Shop Page Logic ---
+        const productGrid = document.getElementById('product-grid');
+        const filterType = document.getElementById('filter-type');
+        const filterMaterial = document.getElementById('filter-material');
+        const filterPrice = document.getElementById('filter-price');
+        const priceValueSpan = document.getElementById('price-value');
+        const applyFiltersBtn = document.getElementById('apply-filters-btn');
+
+        // Update price value display when slider moves
+        filterPrice.addEventListener('input', () => {
+            priceValueSpan.textContent = `$${filterPrice.value}`;
+        });
+
+        // Event listener for applying filters
+        applyFiltersBtn.addEventListener('click', renderProducts);
+
+        function renderProducts() {
+            const selectedType = filterType.value;
+            const selectedMaterial = filterMaterial.value;
+            const maxPrice = parseFloat(filterPrice.value);
+
+            const filteredProducts = products.filter(product => {
+                const matchesType = selectedType === 'all' || product.type === selectedType;
+                const matchesMaterial = selectedMaterial === 'all' || product.material === selectedMaterial;
+                const matchesPrice = product.price <= maxPrice;
+                return matchesType && matchesMaterial && matchesPrice;
+            });
+
+            productGrid.innerHTML = ''; // Clear existing products
+
+            if (filteredProducts.length === 0) {
+                productGrid.innerHTML = '<p class="col-span-full text-center text-gray-600 text-lg">No products found matching your filters.</p>';
+                return;
+            }
+
+            filteredProducts.forEach(product => {
+                const productCard = document.createElement('div');
+                productCard.className = 'bg-white rounded-lg shadow-md overflow-hidden transition-all-ease hover:shadow-xl cursor-pointer';
+                productCard.innerHTML = `
+                    <img src="${product.images[0]}" alt="${product.name}" class="w-full h-64 object-cover">
+                    <div class="p-4">
+                        <h3 class="text-xl font-playfair font-semibold text-gray-800 mb-2">${product.name}</h3>
+                        <p class="text-gold text-lg font-bold">$${product.price.toFixed(2)}</p>
+                    </div>
+                `;
+                productCard.addEventListener('click', () => showProductDetail(product.id));
+                productGrid.appendChild(productCard);
+            });
+        }
+
+        // --- Product Detail Page Logic ---
+        const productMainImage = document.getElementById('product-main-image');
+        const productThumbnails = document.getElementById('product-thumbnails');
+        const productTitle = document.getElementById('product-title');
+        const productPrice = document.getElementById('product-price');
+        const productDescription = document.getElementById('product-description');
+        const productSizeSelector = document.getElementById('product-size');
+        const addToCartBtn = document.getElementById('add-to-cart-btn');
+        const buyNowBtn = document.getElementById('buy-now-btn');
+
+        let currentProduct = null; // To store the product currently displayed on PDP
+
+        function showProductDetail(productId) {
+            currentProduct = products.find(p => p.id === productId);
+            if (!currentProduct) {
+                console.error('Product not found:', productId);
+                return;
+            }
+
+            // Populate main image and thumbnails
+            productMainImage.src = currentProduct.images[0];
+            productMainImage.alt = currentProduct.name;
+            productThumbnails.innerHTML = '';
+            currentProduct.images.forEach(imgSrc => {
+                const thumb = document.createElement('img');
+                thumb.src = imgSrc;
+                thumb.alt = 'Thumbnail';
+                thumb.className = 'w-20 h-20 object-cover rounded-md cursor-pointer border-2 border-transparent hover:border-gold transition-all-ease';
+                thumb.addEventListener('click', () => productMainImage.src = imgSrc);
+                productThumbnails.appendChild(thumb);
+            });
+
+            // Populate text details
+            productTitle.textContent = currentProduct.name;
+            productPrice.textContent = `$${currentProduct.price.toFixed(2)}`;
+            productDescription.textContent = currentProduct.description;
+
+            // Populate size/variant selector
+            productSizeSelector.innerHTML = '<option value="default">Select a size/variant</option>';
+            if (currentProduct.variants && currentProduct.variants.length > 0) {
+                currentProduct.variants.forEach(variant => {
+                    const option = document.createElement('option');
+                    option.value = variant;
+                    option.textContent = variant;
+                    productSizeSelector.appendChild(option);
+                });
+            } else {
+                // If no variants, add a default "One Size" option and disable
+                const option = document.createElement('option');
+                option.value = 'One Size';
+                option.textContent = 'One Size';
+                productSizeSelector.appendChild(option);
+                productSizeSelector.value = 'One Size'; // Select it by default
+                productSizeSelector.disabled = true;
+            }
+            productSizeSelector.disabled = !(currentProduct.variants && currentProduct.variants.length > 0);
+
+
+            navigateTo('product-detail'); // Show PDP
+        }
+
+        // Add to Cart button logic
+        addToCartBtn.addEventListener('click', () => {
+            if (!currentProduct) return;
+
+            const selectedVariant = productSizeSelector.value;
+            if (currentProduct.variants && currentProduct.variants.length > 0 && selectedVariant === 'default') {
+                alertUser('Please select a size/variant before adding to cart.');
+                return;
+            }
+
+            const existingItemIndex = currentCart.findIndex(item => item.productId === currentProduct.id && item.variant === selectedVariant);
+
+            if (existingItemIndex > -1) {
+                currentCart[existingItemIndex].quantity++;
+            } else {
+                currentCart.push({
+                    productId: currentProduct.id,
+                    name: currentProduct.name,
+                    price: currentProduct.price,
+                    variant: selectedVariant !== 'default' ? selectedVariant : 'One Size',
+                    quantity: 1,
+                    image: currentProduct.images[0]
+                });
+            }
+            updateCartCount();
+            alertUser(`${currentProduct.name} (${selectedVariant !== 'default' ? selectedVariant : 'One Size'}) added to cart!`);
+        });
+
+        // Buy Now button logic (simulated to go directly to checkout)
+        buyNowBtn.addEventListener('click', () => {
+            if (!currentProduct) return;
+
+            const selectedVariant = productSizeSelector.value;
+            if (currentProduct.variants && currentProduct.variants.length > 0 && selectedVariant === 'default') {
+                alertUser('Please select a size/variant before proceeding.');
+                return;
+            }
+
+            // Clear cart and add only this item for "Buy Now"
+            currentCart = [{
+                productId: currentProduct.id,
+                name: currentProduct.name,
+                price: currentProduct.price,
+                variant: selectedVariant !== 'default' ? selectedVariant : 'One Size',
+                quantity: 1,
+                image: currentProduct.images[0]
+            }];
+            updateCartCount();
+            navigateTo('checkout');
+        });
+
+        // --- Cart Page Logic ---
+        const cartCountSpan = document.getElementById('cart-count');
+        const cartItemsContainer = document.getElementById('cart-items-container');
+        const cartTotalSpan = document.getElementById('cart-total');
+        const cartEmptyMessage = document.getElementById('cart-empty-message');
+        const proceedToCheckoutBtn = document.getElementById('proceed-to-checkout-btn');
+
+        function updateCartCount() {
+            const totalItems = currentCart.reduce((sum, item) => sum + item.quantity, 0);
+            cartCountSpan.textContent = totalItems;
+        }
+
+        function renderCart() {
+            cartItemsContainer.innerHTML = '';
+            let total = 0;
+
+            if (currentCart.length === 0) {
+                cartEmptyMessage.classList.remove('hidden');
+                proceedToCheckoutBtn.disabled = true;
+            } else {
+                cartEmptyMessage.classList.add('hidden');
+                proceedToCheckoutBtn.disabled = false;
+                currentCart.forEach(item => {
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'flex items-center space-x-4 p-4 border border-gray-200 rounded-lg shadow-sm';
+                    itemElement.innerHTML = `
+                        <img src="${item.image}" alt="${item.name}" class="w-24 h-24 object-cover rounded-md">
+                        <div class="flex-grow">
+                            <h3 class="text-xl font-playfair font-semibold text-gray-800">${item.name}</h3>
+                            <p class="text-gray-600 text-sm">Variant: ${item.variant}</p>
+                            <p class="text-gold text-lg font-bold">$${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center space-x-2">
+                            <button class="quantity-btn bg-gray-100 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-200 transition-all-ease" data-id="${item.productId}" data-variant="${item.variant}" data-action="decrease">-</button>
+                            <span class="text-lg font-semibold">${item.quantity}</span>
+                            <button class="quantity-btn bg-gray-100 text-gray-700 w-8 h-8 rounded-full hover:bg-gray-200 transition-all-ease" data-id="${item.productId}" data-variant="${item.variant}" data-action="increase">+</button>
+                        </div>
+                        <button class="remove-item-btn text-red-500 hover:text-red-700 transition-all-ease" data-id="${item.productId}" data-variant="${item.variant}">
+                            <i data-lucide="trash-2" class="w-6 h-6"></i>
+                        </button>
+                    `;
+                    cartItemsContainer.appendChild(itemElement);
+                    total += item.price * item.quantity;
+                });
+
+                // Re-create Lucide icons for newly added elements
+                lucide.createIcons();
+
+                // Add event listeners for quantity and remove buttons
+                document.querySelectorAll('.quantity-btn').forEach(button => {
+                    button.addEventListener('click', handleCartQuantityChange);
+                });
+                document.querySelectorAll('.remove-item-btn').forEach(button => {
+                    button.addEventListener('click', handleRemoveItem);
+                });
+            }
+            cartTotalSpan.textContent = `$${total.toFixed(2)}`;
+            updateCartCount();
+        }
+
+        function handleCartQuantityChange(event) {
+            const productId = event.currentTarget.dataset.id;
+            const variant = event.currentTarget.dataset.variant;
+            const action = event.currentTarget.dataset.action;
+
+            const itemIndex = currentCart.findIndex(item => item.productId === productId && item.variant === variant);
+
+            if (itemIndex > -1) {
+                if (action === 'increase') {
+                    currentCart[itemIndex].quantity++;
+                } else if (action === 'decrease') {
+                    currentCart[itemIndex].quantity--;
+                    if (currentCart[itemIndex].quantity <= 0) {
+                        currentCart.splice(itemIndex, 1); // Remove if quantity is 0 or less
+                    }
+                }
+            }
+            renderCart();
+        }
+
+        function handleRemoveItem(event) {
+            const productId = event.currentTarget.dataset.id;
+            const variant = event.currentTarget.dataset.variant;
+            currentCart = currentCart.filter(item => !(item.productId === productId && item.variant === variant));
+            renderCart();
+        }
+
+        proceedToCheckoutBtn.addEventListener('click', () => {
+            if (currentCart.length > 0) {
+                navigateTo('checkout');
+            } else {
+                alertUser('Your cart is empty. Please add items before checking out.');
+            }
+        });
+
+        // --- Checkout Page Logic (Simulated) ---
+        const checkoutForm = document.getElementById('checkout-form');
+        const orderConfirmationMessage = document.getElementById('order-confirmation-message');
+
+        checkoutForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            // In a real application, this would send data to a payment gateway and backend
+            // For this simulation, we'll just show a success message
+            checkoutForm.reset(); // Clear form fields
+            currentCart = []; // Empty the cart
+            updateCartCount();
+            checkoutForm.classList.add('hidden');
+            orderConfirmationMessage.classList.remove('hidden');
+
+            // Optionally, redirect back to home after a few seconds
+            setTimeout(() => {
+                navigateTo('home');
+                checkoutForm.classList.remove('hidden');
+                orderConfirmationMessage.classList.add('hidden');
+            }, 5000);
+        });
+
+        // --- Global Alert/Message Box Function (Instead of alert()) ---
+        function alertUser(message) {
+            // A simple, temporary message box. For a real app, use a more sophisticated modal.
+            const messageBox = document.createElement('div');
+            messageBox.className = 'fixed bottom-4 right-4 bg-gray-800 text-white p-4 rounded-lg shadow-lg z-50 transition-all-ease opacity-0 translate-y-4';
+            messageBox.textContent = message;
+            document.body.appendChild(messageBox);
+
+            // Animate in
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-0', 'translate-y-4');
+                messageBox.classList.add('opacity-100', 'translate-y-0');
+            }, 10);
+
+            // Animate out and remove
+            setTimeout(() => {
+                messageBox.classList.remove('opacity-100', 'translate-y-0');
+                messageBox.classList.add('opacity-0', 'translate-y-4');
+                setTimeout(() => messageBox.remove(), 300);
+            }, 3000);
+        }
+
+        // Initial render on page load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderProducts(); // Render products on shop page initially
+            updateCartCount(); // Initialize cart count
+            navigateTo('home'); // Start on the home page
+        });
+    </script>
+</body>
+</html>
